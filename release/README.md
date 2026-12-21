@@ -15,9 +15,9 @@ and you're put back on the nearest solid ground you can walk from. No restarting
   ship), so you never end up on a roof or in another sealed pocket.
 - **Your side stays your side.** Stuck inside the facility, you stay inside; outside, you stay outside. Lighting, sound
   and the inside/outside state stay right.
-- **In the ship too.** Stuck in the furniture? You're put back on your spawn spot, landed or in orbit.
+- **In the ship too.** Stuck in the furniture on a moon? You're put back on your spawn spot. (Not in orbit.)
 - **Fair.** The host checks every request: dead players, players a monster has hold of, and players in a vehicle can't use
-  it, and there's a cooldown (30 s by default). No fall damage from the move.
+  it, it's off in orbit, and there's a cooldown (30 s by default). No fall damage from the move.
 
 ## Problems this fixes
 
@@ -32,7 +32,7 @@ All in LethalConfig, changeable in game. Only the host's count, except `Enabled`
 - `CooldownSeconds` (30): the wait between two moves, per player.
 - `SearchRadius` (20 m): how far to look for solid ground.
 - `MainEntranceIfNoGround` (on): no ground nearby, so you're moved to the main entrance on your side.
-- `AllowInShip` (on): `/stuck` in the ship moves you to your spawn spot.
+- `AllowInShip` (on): `/stuck` in the landed ship moves you to your spawn spot. In orbit it's always off.
 
 ## Playing together
 

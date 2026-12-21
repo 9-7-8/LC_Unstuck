@@ -44,7 +44,7 @@ namespace UnstuckMod
             Net.TurnDown(client, why.Value, wait);
         }
 
-        static Why? Check(PlayerControllerB p, int index, out float wait)
+        internal static Why? Check(PlayerControllerB p, int index, out float wait)
         {
             wait = 0f;
             var sor = StartOfRound.Instance;
@@ -54,6 +54,8 @@ namespace UnstuckMod
             if (p.inVehicleAnimation) return Why.InVehicle;
             // landing or taking off: the ship and everyone in it are moving
             if (sor.shipIsLeaving || (!sor.inShipPhase && !sor.shipHasLanded)) return Why.ShipMoving;
+            // in orbit there's nothing to get stuck on that the spawn spot would fix: turned down (the owner's pick, 2026-12-20)
+            if (sor.inShipPhase) return Why.InOrbit;
             if (Finder.InShip(p, p.transform.position) && !Plugin.InShip.Value) return Why.InShipOff;
             foreach (var veto in Api.vetoes)
             {

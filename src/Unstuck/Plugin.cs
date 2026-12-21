@@ -13,7 +13,7 @@ namespace UnstuckMod
     [BepInDependency(LobbyCompat.Guid, BepInDependency.DependencyFlags.SoftDependency)]
     public class Plugin : BaseUnityPlugin
     {
-        public const string Guid = "nine78.unstuck", Name = "Unstuck", Version = "0.1.0";
+        public const string Guid = "nine78.unstuck", Name = "Unstuck", Version = "0.1.1";
         internal const string Description = "Type /stuck in chat to be moved to the nearest solid ground you can walk from, outside or inside the facility. The host checks each request; there's a cooldown.";
         internal static ManualLogSource Log;
         internal static ConfigEntry<bool> Enabled, InShip, EntranceIfNoGround;
@@ -39,8 +39,8 @@ namespace UnstuckMod
                 "Host only: when there's no solid ground within SearchRadius, move the player to the main entrance on their side " +
                 "(just inside it when they're in the facility, just outside it when they're outside). Off: the request is turned down.");
             InShip = Config.Bind("General", "AllowInShip", true,
-                "Host only: /stuck works in the ship, on a moon or in orbit; it moves the player to their own spawn spot in the ship, " +
-                "where the game puts players at the start of a round. Off: turned down in the ship.");
+                "Host only: /stuck works in the ship while it's landed on a moon; it moves the player to their own spawn spot in the ship, " +
+                "where the game puts players at the start of a round. Off: turned down in the landed ship. In orbit /stuck is always turned down.");
 
             LethalConfigSupport.TryRegister(Config, Description, Logger,
                 "General/Enabled", "General/CooldownSeconds", "General/SearchRadius", "General/MainEntranceIfNoGround", "General/AllowInShip");

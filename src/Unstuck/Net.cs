@@ -90,5 +90,5 @@ namespace UnstuckMod
 
     internal enum Place : byte { Outside, Inside, Ship }
     internal enum How : byte { NearestGround, MainEntrance, ShipSpawn }
-    internal enum Why : byte { Off, Dead, HeldByMonster, InVehicle, ShipMoving, InShipOff, Cooldown, NoGround, Vetoed }
+    internal enum Why : byte { Off, Dead, HeldByMonster, InVehicle, ShipMoving, InShipOff, Cooldown, NoGround, Vetoed, InOrbit }
 }

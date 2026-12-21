@@ -4,9 +4,10 @@ using UnityEngine;
 
 namespace UnstuckMod
 {
-    /// <summary>Debug builds only (never in a release): type "/stuck selftest" in chat as the host, landed, standing anywhere.
+    /// <summary>Debug builds only (never in a release): type "/stuck selftest" in chat as the host, landed (standing anywhere) or in orbit.
     /// The finder is run from 30 spots around you: in the floor, in the air, shifted into walls. Each answer must be solid
     /// ground (floor under it, room to stand) on your side, within the search radius, or the main entrance.
+    /// In orbit it checks instead that the host turns /stuck down with "InOrbit".
     /// Log lines start with "UNSTUCK TEST"; the last one says how many passed. Nobody is moved.</summary>
     [HarmonyPatch]
     internal static class SelfTest
@@ -24,6 +25,15 @@ namespace UnstuckMod
         {
             var me = GameNetworkManager.Instance?.localPlayerController;
             if (me == null || !Net.IsHost) { Plugin.Log.LogWarning("UNSTUCK TEST needs the host's own player"); return; }
+            if (StartOfRound.Instance.inShipPhase)
+            {
+                var why = Host.Check(me, (int)me.playerClientId, out _);
+                bool okOrbit = why == Why.InOrbit;
+                Plugin.Log.LogInfo($"UNSTUCK TEST orbit: the host answers {(why == null ? "allowed" : why.ToString())}: {(okOrbit ? "pass" : "FAIL")}");
+                Plugin.Log.LogInfo($"UNSTUCK TEST done: {(okOrbit ? 1 : 0)}/1 passed");
+                HUDManager.Instance?.DisplayTip(Chat.Header, $"Self-test (orbit): {(okOrbit ? "pass" : "FAIL")}. Details in the log.", !okOrbit);
+                return;
+            }
             var rng = new System.Random(81);
             var origin = me.transform.position;
             int pass = 0, total = 30;

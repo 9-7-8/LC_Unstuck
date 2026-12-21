@@ -4,7 +4,7 @@ A Lethal Company (v81) BepInEx mod: a `/stuck` chat command anyone can use. The 
 nearest solid ground they can walk from: a navmesh point near them, outside or inside the facility, or their spawn spot
 when they're in the ship.
 
-- **Status:** 0.1.0, GitHub pre-release (2026-12-20). Builds; not yet run in the game. Not on Thunderstore.
+- **Status:** 0.1.1, GitHub pre-release (2026-12-20; 0.1.0 the same day). Builds; not yet run in the game. Not on Thunderstore.
 - **Store page text:** [`release/README.md`](release/README.md).
 - **Licence:** GPL-3.0.
 - **Install:** the host needs it; every player who wants to type `/stuck` needs it.
@@ -20,12 +20,12 @@ when they're in the ship.
    needs Unstuck.
 3. **Host check** (`Host.cs`), in order: the host's `Enabled`; the player is alive and controlled; no monster has hold of
    them (`inAnimationWithEnemy`); not in a vehicle (`inVehicleAnimation`); the ship isn't landing or taking off
-   (`shipIsLeaving`, or neither `inShipPhase` nor `shipHasLanded`); `AllowInShip` when in the ship; vetoes from other
+   (`shipIsLeaving`, or neither `inShipPhase` nor `shipHasLanded`); not in orbit (`inShipPhase`: always turned down, `InOrbit`); `AllowInShip` when in the landed ship; vetoes from other
    mods (`Api.AddVeto`); the per-player cooldown (`CooldownSeconds`, real time, counted from the last move; a turned-down
    request doesn't start it). The asking game's position is used if it's within 10 m of the host's copy, otherwise the
    host's copy. A turned-down request gets `nine78.unstuck.no` with the reason (and the seconds left on a cooldown).
 4. **Where to** (`Finder.cs`):
-   - **In the ship** (`inShipPhase`, `isInHangarShipRoom`, or `isInElevator` inside `shipInnerRoomBounds`): the game's
+   - **In the landed ship** (`isInHangarShipRoom`, or `isInElevator` inside `shipInnerRoomBounds`; orbit never gets here): the game's
      own `StartOfRound.GetPlayerSpawnPosition(player)`, which picks a free spawn spot.
    - **Elsewhere:** navmesh points around the player (`NavMesh.SamplePosition` at the player, above and below, and in
      8 directions on rings out to `SearchRadius`), nearest first. A point wins when it's standable (a ray down from 1 m
@@ -67,7 +67,7 @@ It calls, never patches: `PlayerControllerB.TeleportPlayer`, `SetItemInElevator`
 | General | CooldownSeconds | 30 (0-600) | host | Wait between two moves per player |
 | General | SearchRadius | 20 (5-60) | host | How far to look for solid ground, in metres |
 | General | MainEntranceIfNoGround | true | host | No ground nearby: move to the main entrance on the player's side |
-| General | AllowInShip | true | host | In the ship (landed or orbit): move to the player's spawn spot |
+| General | AllowInShip | true | host | In the landed ship: move to the player's spawn spot. Orbit is always turned down |
 
 ## API (`UnstuckMod.Api`)
 
@@ -97,10 +97,11 @@ scans for private strings.
 
 ## Testing
 
-Debug build only: type `/stuck selftest` in chat as the host, landed. The finder runs from 30 spots around you (in the
+Debug build only: type `/stuck selftest` in chat as the host. In orbit it checks the host turns `/stuck` down as `InOrbit`. Landed, the finder runs from 30 spots around you (in the
 floor, in the air, inside walls) and checks each answer is solid ground on your side within the radius, or the main
 entrance. Log lines start `UNSTUCK TEST`; nobody is moved.
 
 | Date | Run | Result |
 |---|---|---|
-| 2026-12-20 | Release and Debug builds | Build clean, no warnings. Not yet run in the game. |
+| 2026-12-20 | 0.1.0 Release and Debug builds | Build clean, no warnings. Not yet run in the game. |
+| 2026-12-20 | 0.1.1 Release and Debug builds | Build clean, no warnings. Not yet run in the game. |

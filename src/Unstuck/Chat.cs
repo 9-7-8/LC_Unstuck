@@ -86,6 +86,7 @@ namespace UnstuckMod
                 case Why.ShipMoving: text = "Wait until the ship has landed."; break;
                 case Why.InShipOff: text = "The host has /stuck turned off in the ship."; break;
                 case Why.Cooldown: text = $"Wait {Mathf.CeilToInt(wait)} s before using /stuck again."; break;
+                case Why.InOrbit: text = "Not in orbit. /stuck works once the ship has landed."; break;
                 case Why.NoGround: text = "No solid ground found near you."; break;
                 default: text = "Not right now."; break;
             }
